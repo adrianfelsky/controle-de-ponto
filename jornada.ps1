@@ -1,0 +1,13 @@
+Add-Type -AssemblyName PresentationFramework
+
+# Busca o primeiro horário do dia e soma 7 horas
+$boot = (Get-CimInstance Win32_OperatingSystem).LastBootUpTime
+$inicio = (Get-WinEvent -FilterHashtable @{LogName='System'; StartTime=$boot} -Oldest | Where-Object { $_.TimeCreated.Date -eq (Get-Date).Date } | Select-Object -First 1).TimeCreated
+
+if ($inicio) {
+    $saida = $inicio.AddHours(7)
+    
+    # Monta o texto e exibe a janela na tela
+    $mensagem = "Bom dia!`n`nInicio: $($inicio.ToString('HH:mm:ss'))`nSaida: $($saida.ToString('HH:mm:ss'))"
+    [System.Windows.MessageBox]::Show($mensagem, "Controle de Jornada", "OK", "Information")
+}
