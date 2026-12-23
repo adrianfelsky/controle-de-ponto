@@ -6,8 +6,15 @@ $inicio = (Get-WinEvent -FilterHashtable @{LogName='System'; StartTime=$boot} -O
 
 if ($inicio) {
     $saida = $inicio.AddHours(7)
-    
+    $restante = $saida - (Get-Date)
+
+    if ($restante.TotalSeconds -gt 0) {
+        $textoRestante = $restante.ToString('hh\:mm\:ss')
+    } else {
+        $textoRestante = "Jornada concluída!"
+    }
+
     # Monta o texto e exibe a janela na tela
-    $mensagem = "Bom dia!`n`nInicio: $($inicio.ToString('HH:mm:ss'))`nSaida: $($saida.ToString('HH:mm:ss'))"
+    $mensagem = "Bom dia!`n`nInicio: $($inicio.ToString('HH:mm:ss'))`nSaida: $($saida.ToString('HH:mm:ss'))`nHoras restantes: $textoRestante"
     [System.Windows.MessageBox]::Show($mensagem, "Controle de Jornada", "OK", "Information")
 }
